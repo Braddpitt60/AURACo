@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - AURA Co.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/payment.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-futbol logo-icon"></i>
+                AURA<span>Co.</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="orders.html">My Orders</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" class="search-bar" placeholder="Search products...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <!-- Navbar Icons -->
+                <div class="nav-icons">
+                    <a href="cart.html" class="nav-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="nav-icon-badge" id="cart-badge">0</span>
+                    </a>
+                    <a href="track-order.html" class="nav-icon" id="track-icon">
+                        <i class="fas fa-truck"></i>
+                    </a>
+                </div>
+                <div class="auth-buttons" id="auth-buttons">
+                    <a href="login.html" class="btn btn-login">Login</a>
+                    <a href="register.html" class="btn btn-register">Register</a>
+                </div>
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <span id="username">User</span>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <a href="orders.html" class="dropdown-link">My Orders</a>
+                        <a href="#" id="logout-btn">Logout</a>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Payment Page -->
+        <section id="payment">
+            <div class="payment-container">
+                <h2 class="section-title">Payment Details</h2>
+                <div class="payment-card">
+                    <h3>Select Payment Method</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method" data-method="card">
+                            <div class="payment-method-logo">💳</div>
+                            <div>Credit/Debit Card</div>
+                        </div>
+                        <div class="payment-method" data-method="paypal">
+                            <div class="payment-method-logo">🅿️</div>
+                            <div>PayPal</div>
+                        </div>
+                    </div>
+
+                    <div id="card-payment" class="payment-details">
+                        <h3>Card Details</h3>
+                        <div class="auth-input-group">
+                            <label class="auth-label">Card Number</label>
+                            <input type="text" class="auth-input" placeholder="1234 5678 9012 3456" id="card-number">
+                        </div>
+                        <div class="card-details">
+                            <div class="auth-input-group">
+                                <label class="auth-label">Expiry Date</label>
+                                <input type="text" class="auth-input" placeholder="MM/YY" id="card-expiry">
+                            </div>
+                            <div class="auth-input-group">
+                                <label class="auth-label">CVV</label>
+                                <input type="text" class="auth-input" placeholder="123" id="card-cvv">
+                            </div>
+                        </div>
+                        <div class="auth-input-group">
+                            <label class="auth-label">Cardholder Name</label>
+                            <input type="text" class="auth-input" placeholder="John Doe" id="card-name">
+                        </div>
+                    </div>
+
+                    <div id="paypal-payment" class="payment-details" style="display: none;">
+                        <h3>PayPal</h3>
+                        <p>You will be redirected to PayPal to complete your payment.</p>
+                    </div>
+
+                    <button class="checkout-button" id="complete-payment">Complete Payment</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AURA Co.</h3>
+                <p>Your premier destination for premium football gear trusted by professionals and enthusiasts worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="track-order.html">Track Order</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#returns">Returns & Exchanges</a></li>
+                    <li><a href="#shipping">Shipping Info</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for updates, exclusive offers, and new product releases.</p>
+                <input type="email" class="newsletter-input" placeholder="Your email address" id="newsletter-email">
+                <button class="btn btn-primary" style="width: 100%;" id="subscribe-btn">Subscribe</button>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2024 AURA Co. All rights reserved. | Premium Football Gear
+        </div>
+    </footer>
+
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="successPopup">
+        <div class="popup-content">
+            <h2 class="popup-title">Order Placed Successfully!</h2>
+            <p class="popup-message">Your order has been confirmed and will be shipped soon.</p>
+            <div class="popup-order-id">Order ID: <span id="popup-order-id">AFC-2024-001</span></div>
+            <div class="popup-buttons">
+                <button class="popup-button track-order-btn" id="popup-track-btn">Track Order</button>
+                <button class="popup-button cancel-order-btn" id="popup-cancel-btn">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Improved Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle notification-icon"></i>
+        <div class="notification-content">
+            <div class="notification-title" id="notification-title">Success</div>
+            <div class="notification-message" id="notification-message">Product added to cart!</div>
+        </div>
+        <button class="notification-close" id="notification-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>
